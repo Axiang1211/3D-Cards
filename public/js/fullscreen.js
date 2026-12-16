@@ -234,7 +234,11 @@
 
     /* Keyboard -------------------------------------------------------- */
     function onKey(e) {
-      if (e.key === "Escape") return exit();
+      if (e.key === "Escape") {
+        // The card page also handles Escape to return to the library.
+        e.stopPropagation();
+        return exit();
+      }
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         flip();

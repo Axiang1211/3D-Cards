@@ -113,6 +113,9 @@ html.is-app .skip { display: none !important; }
   height: 100dvh;
   transition: grid-template-columns 360ms var(--ease-out);
 }
+/* The fullscreen viewer is a sibling of the shell. Keep the original 3D card
+   and glass bars out of the Android WebView compositor while it is open. */
+html.is-app.is-fs .shell { display: none; }
 .shell__main { position: relative; min-width: 0; min-height: 0; }
 html.is-app #view {
   height: 100%;
