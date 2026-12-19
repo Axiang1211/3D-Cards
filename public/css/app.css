@@ -288,6 +288,7 @@ html.is-app.is-side-collapsed .side__item {
   gap: 14px;
   min-height: var(--bar-h);
   padding: 10px var(--page-gutter);
+  padding-top: calc(10px + env(safe-area-inset-top));
   background: rgba(10, 12, 16, 0.65);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   backdrop-filter: blur(24px) saturate(180%);
@@ -296,7 +297,8 @@ html.is-app.is-side-collapsed .side__item {
 }
 .bar.is-scrolled {
   min-height: 54px;
-  padding-top: 7px;
+  /* Keep the notch / status-bar inset when the bar shrinks on scroll. */
+  padding-top: calc(7px + env(safe-area-inset-top));
   padding-bottom: 7px;
   background: rgba(14, 17, 23, 0.78);
   border-bottom-color: var(--a-line-hi);
@@ -632,8 +634,8 @@ html.is-app .btn--block { width: 100%; justify-content: center; }
   border-radius: 17px 17px 12px 12px;
   outline: none;
   cursor: pointer;
-  overflow: hidden;
-  transform-style: preserve-3d;
+  /* No overflow clip here: the tilted card and its soft shadow must be able
+     to spill past the sleeve's padding instead of being cut off. */
   transition: transform 340ms var(--ease-out);
 }
 .slot__card.is-pressed {
@@ -646,6 +648,7 @@ html.is-app .btn--block { width: 100%; justify-content: center; }
 .slot__glow {
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(
@@ -663,7 +666,7 @@ html.is-app .btn--block { width: 100%; justify-content: center; }
 /* Minimalist Tray integrated cleanly at the bottom of the card pedestal */
 .slot__tray {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   padding: 6px 10px 10px;
 }
 .slot__label {
